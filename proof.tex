@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Is reversal the only ambiguity in two-flavor matter tomography?},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}NEUTRINO OSCILLATIONS \quad / \quad ONE BASELINE}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\ind}{\mathbf 1}
+\thispagestyle{plain}
+{\sffamily\color{green}NEUTRINO TOMOGRAPHY \quad / \quad QUESTION AND PARTIAL RESULTS}
+\bigskip
+
+{\huge\bfseries\color{ink}Is reversal the only ambiguity in\\two-flavor matter tomography?\par}
+\medskip
+Xinglang Zhang (Independent Researcher) \quad and \quad Zhiqing Cui (HKUST)
+
+{\small Equal proposer contributions (50\% each) \quad / \quad 26 December 2026}
+
+\subt{One ideal probability spectrum}
+Scale the baseline to $[0,1]$. Use the Pauli matrices $X,Y,Z$ in that order and put
+\[
+  s=4/5,\qquad c=-3/5,\qquad M=sX+cZ .
+\]
+In the flavor basis, let $U$ be the absolutely continuous solution of
+\[
+ i\partial_x U(x,t)=(tM+V(x)Z)U(x,t),\qquad U(0,t)=I .
+\]
+Measure only $P_V(t)=|U_{21}(1,t)|^2$ for real $1\le t\le2$. Here $t$ is a dimensionless inverse energy. This is coherent propagation of two flavors without absorption. The real matter potential $V$ belongs to
+\[
+   \mathcal V=\{V\in BV(0,1):1\le V\le 2\ \text{a.e.},\quad |DV|(0,1)\le1\}.
+\]
+Functions are identified almost everywhere. Write $V^R(x)=V(1-x)$.
+
+\textbf{Prove or disprove that $P_V=P_W$ on $[1,2]$ implies $W=V$ or $W=V^R$, for all $V,W\in\mathcal V$.}
+
+\subt{Results for review}
+We prove the implication when both profiles have finitely many constant layers. In fact the layer theorem needs only strictly positive heights, and imposes no bound on their number, lengths or total variation. The proof separates phases associated with different matter densities and then resolves how projected layer orders agree.
+
+For unrestricted $\mathcal V$, we give an equivalent family of finite separation tests. We also show that no power law can bound profile error by spectral error, even for symmetric layers. A pair of rational examples has profile distance greater than $0.0035$ and probability difference below $1.77\cdot10^{-44}$ across the band, with a strictly positive difference at its center. These examples do not settle exact uniqueness.
+
+\page{1 \quad Physical convention and reversal}
+In natural units, one choice of conventions gives $t=\Delta m^2 L/(4E)$ and $V(x)=L\sqrt2 G_F n_e(Lx)/2$ for baseline $L$, energy $E$, and electron number density $n_e$. The trace has been removed. Here $\sin(2\theta)=s$ and $-\cos(2\theta)=c$. These numbers specify a model, not a fit to oscillation data. The initial state is a flavor eigenstate. We use neither an incident mass eigenstate nor a measurement of relative phase.
+
+For step functions, each constant layer has a symmetric unitary propagator. Reading the layers in reverse transposes the product. The two off-diagonal entries of a unitary two-by-two matrix have the same modulus. This is the standard ambiguity discussed in \cite[Section 3]{akh}. For integrable real potentials the same conclusion follows by step approximation and the bounds
+\begin{align}
+ \|U_V(1,t)-U_W(1,t')\|&\le\|V-W\|_1+|t-t'|,\nonumber\\
+ |P_V(t)-P_W(t')|&\le2(\|V-W\|_1+|t-t'|).\label{lip}
+\end{align}
+Indeed variation of constants places the Hamiltonian difference between unitary factors. We use the operator norm. Existence and uniqueness follow from the integral equation.
+
+\subt{Exact information versus resolution}
+A bound for one fixed layer count need not be stable under refinement of the count. The examples below illustrate how much information an exact real spectrum could encode compared with a noisy one.
+\begin{center}
+\includegraphics[width=.96\textwidth]{matter.png}
+\end{center}
+
+\page{2 \quad Separating the layer phases}
+\textbf{Finite-layer theorem.} Let both profiles be made of finitely many positive constant layers on the same interval. If the transition probabilities agree on an open energy interval, the profiles agree up to reversal. The proof works for $s^2+c^2=1$ with $sc\ne0$.
+
+Call each distinct height in the union of both profiles a material. Let $v$ denote such a height and let $\ell$ denote an occurrence length. Put
+\[
+ w_v(t)=\sqrt{t^2+2cvt+v^2},\qquad N_v(t)=\frac{tM+vZ}{w_v(t)}.
+\]
+Use the positive root for real positive $t$. The corresponding propagator is $\cos(\ell w_v)I-i\sin(\ell w_v)N_v$. Define the auxiliary product by replacing the phase $\ell w_v(t)$ with $\ell h_v$ everywhere, keeping $N_v(t)$ unchanged. Each material has one independent real rate $h_v$ shared by all its occurrences. Let $\mathcal P_V(t,h)$ be its transition probability.
+
+\subt{Claim}
+Equality of the physical spectra implies
+\begin{equation}\label{free}
+       \mathcal P_V(t,h)=\mathcal P_W(t,h)
+            \qquad(t>0,\ h\in\R^d)
+\end{equation}
+for $d$ materials. This implication concerns exact identities and does not supply an algorithm stable under noise.
+
+Expand the difference of physical probabilities. For complex continuation, multiply the amplitude by its reflected analytic conjugate, that is, conjugate the constants of the real-axis expansion. This gives a finite sum
+\begin{equation}\label{exp}
+       \sum_{\alpha} A_\alpha(t)\exp\left(i\sum_v\alpha_v w_v(t)\right)=0 .
+\end{equation}
+Group equal vectors $\alpha$ of signed length combinations, even if the corresponding terms arise in different products. The coefficients are meromorphic on the connected compact Riemann surface obtained by adjoining all the square roots to $\mathbb C(t)$. The identity holds by analytic continuation from the measured interval. In the auxiliary difference only the $w_v$ in the exponentials are replaced by $h_v$.
+
+Distinct exponents in \eqref{exp} differ by a nonconstant meromorphic function. The two branch points $v(-c\pm i s)$ are simple and disjoint from those for every other positive height, by their moduli. Continuing around one of them flips only that root. A constant linear combination of the roots must therefore have every coefficient zero.
+
+\page{3 \quad Independence and the two limits}
+\subt{Why every grouped coefficient vanishes}
+On a connected compact Riemann surface the exponentials of meromorphic functions with pairwise nonconstant differences are linearly independent over its meromorphic functions. For a short proof, take a shortest nontrivial relation and divide by one term. Write the result as $1+\sum B_j\exp(G_j)=0$ with each $G_j$ nonconstant and each $B_j$ a nonzero meromorphic function. Differentiating would give a shorter relation unless
+\[
+                   \dd B_j/B_j=-\dd G_j
+\]
+for each $j$ (divide the differential relation by $\dd t$). This is impossible at a pole of $G_j$, since a logarithmic differential has at most simple poles. A nonconstant meromorphic function on a compact surface has a pole. This proves the assertion on the complement of the poles and hence \eqref{free}. No rational independence of the lengths was used.
+
+\subt{Three pieces of information}
+Define $H(x)=\int_0^x h_{V(y)}\dd y$, $A=H(1)$ and, for a real function $f$ of the heights,
+\[
+         L_f(h)=\int_0^1 h_{V(x)} f(V(x))
+                  \exp(i[A-2H(x)])\dd x.
+\]
+Use subscripts $v$ and $1/v$ to denote the functions $f(v)=v$ and $f(v)=1/v$. The integration endpoint is the total remaining length when materials are deleted. The integrals are real analytic in the real parameters $h$. We have $L_1=\sin A$, and reversal conjugates each $L_f$.
+
+We show that equal spectra give equal
+\begin{equation}\label{data}
+        \text{total lengths of each material},\qquad
+        \Re L_v(h),\qquad |L_{1/v}(h)|^2
+\end{equation}
+for all $h$. The first two follow from large $t$ in \eqref{free}, the last from small $t$. These limits are taken at \emph{fixed auxiliary rates}. Taking limits directly along the physical phases would be different.
+
+Setting the rate for an unwanted material to zero makes its propagator the identity. Hence all assertions apply also to any projection obtained by deleting every occurrence of selected materials and joining what remains. Upon joining equal adjacent layers we add their lengths.
+
+\page{4 \quad Deriving the information}
+Write an $SU(2)$ product as $aI-i(b_x X+b_yY+b_z Z)$ with real coefficients. For a flavor measurement along a unit vector $n$ the transition probability is $|b|^2-(b\cdot n)^2$. In a basis with $n$ along the third axis this is just the squared off-diagonal modulus.
+
+First change basis so that $M$ is the third Pauli matrix and the original $Z$ is $sX+cZ$ in this basis, choosing the first axis accordingly. Then
+\[
+ N_v=Z+(sv/t)X+O(t^{-2}).
+\]
+The auxiliary generator is $h_v N_v$ on each layer. To first order about the diagonal evolution the insertion of $X$ at position $x$ is between $\exp(-i[A-H(x)]Z)$ and $\exp(-iH(x)Z)$. Their product with $X$ in the middle has first Pauli coefficient $\cos(A-2H(x))$ and zero diagonal. Consequently
+\[
+     b_z=\sin A+O(t^{-2}),\quad
+     b_x=(s/t)\Re L_v+O(t^{-2}),\quad b_y=O(t^{-1}).
+\]
+For $n=(s,0,c)$ this yields
+\begin{equation}\label{high}
+ \mathcal P_V(t,h)=s^2\sin^2 A
+           -2s^2c\,t^{-1}\sin A\,\Re L_v+O(t^{-2}).
+\end{equation}
+The leading term determines every total material length by varying the corresponding rate alone and comparing quadratic terms at zero. The lengths are nonnegative. Hence $A$ is known. Where $\sin A\ne0$, the next term determines $\Re L_v$. Continuity covers the exceptional hyperplanes for every nonempty projection.
+
+For small $t$ return to the original flavor basis. Now
+\[
+        N_v=Z+(ts/v)X+O(t^2).
+\]
+Strict positivity of the heights is used here. The same insertion contributes the two transverse components through cosine and sine of $A-2H(x)$. The measured axis is the third axis. Thus
+\begin{equation}\label{low}
+       \mathcal P_V(t,h)=t^2s^2|L_{1/v}|^2+O(t^3).
+\end{equation}
+These expansions follow also by differentiating the finite products. They establish \eqref{data} for arbitrary fixed real rates, including zero rates.
+
+\page{5 \quad A two-material comparison}
+\subt{A general observation}
+Suppose, besides \eqref{data}, two stacks have the same $\Re L_{1/v}$ for all rates. Set all rates equal to $\xi$. If $D$ is the common total length, then
+\[
+         L_{1/v}(\xi)=\int_0^D \frac{\exp(i\xi[D-2x])}{V(x)}\dd x .
+\]
+The two imaginary parts now have the same square on the real line, by \eqref{data}. They are real analytic. Their difference times their sum is identically zero, so one factor is identically zero. This gives either equality of the transforms or equality after conjugation throughout the line. By Fourier uniqueness for integrable functions on a finite interval, the reciprocal profiles agree up to reversal. This determines the positive profiles. In particular, no independent choices of signs on either side of a zero are possible.
+
+For two heights $p\ne q$, the reciprocal is affine on $\{p,q\}$,
+\[
+                    1/v=(p+q-v)/(pq).
+\]
+Hence $\Re L_{1/v}$ is known from the lengths and $\Re L_v$. This proves the two-material result, including stacks in which all corresponding projected lengths are commensurable.
+
+\subt{If at most one pair projection differs}
+More generally suppose every two-material projection of the two stacks agrees in oriented order, with at most one exception $\{p,q\}$. Consider any other material $a$. Parametrize the union of all its intervals by the total length $y$ already spent in $a$, omitting its finitely many endpoints. For each $b\ne a$ the projection onto $\{a,b\}$ determines $T_b(y)$, the total preceding length in $b$ at that point. The contribution of the indicator of $a$ to the transform is exactly
+\[
+    L_{\ind_{\{a\}}}=\int_0^{D_a} h_a
+     \exp\left(i\left[A-2h_a y-2\sum_{b\ne a}h_b T_b(y)\right]\right)\dd y
+\]
+where $D_a$ is the length in $a$. It is the same for the two stacks.
+
+Write $1/v$ as the affine expression above plus a sum of multiples of these other material indicators. The affine part has known real transform, and all correction terms match. The general observation gives agreement up to reversal. If there is no exceptional pair one can select any pair for this argument. A single material is trivial.
+
+\page{6 \quad Reconciling reversals}
+Color every nonpalindromic two-material projection according to whether the second stack preserves its order or reverses it. This is well defined by Section 5 and the deletion property. Palindromic projections require no color.
+
+Two differently colored pairs cannot share a material. Otherwise restrict to the three materials involved. Among at most three colored pairs both colors occur. Reverse the second projected stack if necessary so at most one colored pair differs in order. Section 5 implies agreement up to a single reversal of the projected stack. Either possibility contradicts having both colors.
+
+If differently colored pairs are disjoint, restrict to their four materials. Each of the four cross pairs must be palindromic, since a colored cross pair shares a vertex with edges of both colors. Again there is only one pair of each color. Section 5 again gives a contradiction.
+
+Thus after at most a single overall reversal all pair projections agree. Apply the last part of Section 5. If the stacks then agree only after an additional reversal they still agree up to reversal in the original comparison. This concludes the finite-layer theorem.
+
+\subt{Checks on small alphabets}
+The proof is independent of enumeration. We nevertheless tried to falsify the result on four equally spaced material heights $v_j=1+j/3$, $0\le j<4$, without imposing the variation restriction.
+
+For words in equal cells, a necessary condition for equal spectra is equality of counts and of any one auxiliary probability. At $t=7/5$ choose the per-cell unitary proportional to
+\[
+           D_j I-i(84 X+Z_j Z),\quad
+ D=(97,103,197,227),\quad Z_j=12+25j.
+\]
+Indeed the Pauli part is $75(tM+v_jZ)$, so these choices are allowed by suitable real rates. The omitted positive normalizations depend only on counts in the full product. The integer calculation in \texttt{words.py} finds no collisions beyond reversal for each size from 1 to 10. At size 10 this compares 524,800 reversal classes.
+
+A second program \texttt{direct.py} uses the physical matrix exponential at $t=3/2$ with 200-bit ball arithmetic, without using the counts. At each size through 8 it separates all reversal classes. At size 8 the smallest gap exceeds $1.65\cdot10^{-11}$. Uniform separation at a single parameter for this finite list implies no general finite sampling statement.
+
+\page{7 \quad What remains for bounded variation}
+The proof relies on a finite exponential sum. Its extension to a limit of step profiles would require an argument controlling loss of information. Here is one way to formulate what is missing. Put
+\[
+ d(V,W)=\min(\|V-W\|_1,\|V-W^R\|_1),\qquad
+ E(V,W)=\max_{1\le t\le2}|P_V(t)-P_W(t)|.
+\]
+The class $\mathcal V$ is compact in $L^1$ by bounded variation compactness and lower semicontinuity. Both quantities above are continuous by \eqref{lip}. Thus a positive answer is equivalent to a strictly positive minimum spectral separation for each nonempty compact set $d(V,W)\ge1/m$, $m$ a positive integer.
+
+\subt{A family of finite tests}
+For integers $N\ge2$ take the finite set $\mathcal G_N$ of words in $N$ equal cells with heights $1+j/N^2$, $0\le j\le N^2$, and total variation at most one. The question is equivalent to the following assertion.
+\begin{quote}
+For each integer $m\ge1$ there exists an integer $N\ge 6m$ such that for every $V,W\in\mathcal G_N$ with $d(V,W)\ge1/m$ there is an integer $0\le j\le N$ with
+\[
+        |P_V(1+j/N)-P_W(1+j/N)|>12/N .
+\]
+\end{quote}
+Indeed positive minimum separation implies this by the Lipschitz bound $4$ for the difference as a function of $t$. Take $N$ sufficiently large for the grid error and the threshold. An empty compact set poses no restriction.
+
+Conversely approximate either profile in $\mathcal V$ by its cell means, at $L^1$ cost at most $1/N$ from the oscillations in the cells. The sum of successive mean differences in absolute value is at most one, by integrating the variation bound for samples taken at a common offset in each cell. Contract these means about $3/2$ by factor $1-1/N$, then round to the nearest admissible height. The total variation increases in rounding by at most $(N-1)/N^2$ and so stays at most one. The entire approximation costs at most $1/N+1/(2N)+1/(2N^2)\le 2/N$.
+
+If an exactly equal-spectrum pair has $d>0$, choose $m$ with $2/m\le d$. For every $N\ge6m$ the two rounded words have distance at least $2/m-4/N>1/m$ and spectral difference at most $8/N$. Thus the asserted test fails for this $m$. The grids grow very rapidly, and the finite-layer theorem alone gives no estimate of the required size.
+
+\page{8 \quad A severe loss of resolution}
+For every integer $n\ge1$ there are two symmetric finite-layer profiles in $\mathcal V$ for which
+\begin{equation}\label{small}
+       d(V,W)=1/(2n),\qquad 0<E(V,W)\le \frac{8}{4^n n!}.
+\end{equation}
+This rules out a bound $d\le C E^\alpha$ for any fixed $C,\alpha>0$, even on symmetric finite-layer profiles with no bound on the number of layers.
+
+\subt{Derivative control}
+For a symmetric stack the amplitude $a_V(t)=iU_{21}(1,t)$ is real, since $U$ is symmetric and in $SU(2)$. The probability is $a_V^2$. For real $t$, $|a_V^{(j)}(t)|\le1$ for all $j\ge0$. Indeed the coefficient of a parameter perturbation of order $j$ is the ordered integral of $j$ insertions of $-iM$ between unperturbed propagators. Each factor has norm one. The simplex has volume $1/j!$. This expansion follows by iteration of variation of constants, with absolute norm convergence on every bounded perturbation disk.
+
+\subt{Matching at $n$ nodes}
+On the sphere $\sum_{j=0}^n |y_j|=1$ in $\R^{n+1}$, subdivide the first half of the baseline into successive lengths $|y_j|/2$. On these pieces put $f_y=\operatorname{sign}(y_j)/(4n)$ and reflect evenly about the midpoint. Zero lengths are ignored. The mapping is continuous into $L^1$, including at zero coordinates where the corresponding piece disappears. It is odd. The profiles $V_y=3/2+f_y$ are in $\mathcal V$ since there are at most $2n$ jumps each of size $1/(2n)$.
+
+Apply Borsuk--Ulam to the continuous vector of $n$ real amplitudes $a_{V_y}(t_j)$ at
+\[
+       t_j=\frac{3+\cos((2j+1)\pi/(2n))}{2},\qquad j=0,\ldots,n-1 .
+\]
+The sphere is antipodally homeomorphic to the Euclidean one by radial projection. The resulting antipodal pair has equal amplitudes at the nodes and distance $1/(2n)$. The monic node polynomial $2^{1-2n}T_n(2t-3)$ has maximum modulus $2^{1-2n}$ on the band, with $T_n$ the Chebyshev polynomial. Interpolation of the amplitude difference gives an error at most $2\cdot 2^{1-2n}/n!$. Passing to probability costs a factor at most two. The finite-layer theorem makes the separation strictly positive.
+
+\page{9 \quad A rational pair with a tiny gap}
+The accompanying \texttt{pair.txt} gives the two half-profiles as exact terminating decimals, from the midpoint outwards, 40 entries per row. Mirror each row to make 80 equal cells. Exact arithmetic checks both variation budgets, both ranges and distance greater than $0.0035$. For this pair we obtain
+\[
+  1.16\cdot10^{-44}<|P_V(3/2)-P_W(3/2)|
+     \le E(V,W)<1.77\cdot10^{-44}.
+\]
+The profiles were designed numerically by matching signed amplitudes near 20 nodes, adjusting along directions in a derivative kernel with Newton corrections. No exact node matching is assumed for the rounded profiles. The verification uses the printed numbers alone.
+
+\subt{Direct multiplication and interpolation}
+At the $n=42$ nodes of Section 8 the code \texttt{band.py} multiplies complex matrices on an initial flavor column with 340-bit ball arithmetic. For the real signed amplitude difference $f=a_V-a_W$ let $\theta_j=(2j+1)\pi/(2n)$. Its interpolant in $t=(3+\cos\theta)/2$ is
+\[
+  p(\theta)=\sum_{l=0}^{n-1}c_l\cos(l\theta),\quad
+  c_l=\frac{2-\ind_{\{l=0\}}}{n}\sum_{j=0}^{n-1} f(t_j)\cos(l\theta_j)
+\]
+by discrete cosine orthogonality. The same derivative estimate gives uniform interpolation error at most $4/(4^n n!)$ even when none of the node values vanish.
+
+Evaluate by Clenshaw recursion on a uniform mesh of 8192 intervals in $\theta\in[0,\pi]$, including endpoints. To the largest absolute value add
+\[
+        \frac{(\pi/8192)^2}{8}\sum_{l=0}^{n-1}l^2|c_l|.
+\]
+This bounds the absolute maximum since $p'$ vanishes at the endpoints and at any interior nonzero extremum of $|p|$. Taylor's formula to the nearest mesh point gives the correction. Add the interpolation error and double for probabilities. The program finds an upper bound below $1.764\cdot10^{-44}$. It also evaluates the strictly positive absolute difference at the center separately.
+
+The small probabilities here refer to differences. The transition probabilities themselves need not be small. In particular a floating-point comparison at ordinary double precision is unsuitable.
+
+\page{10 \quad A second calculation and a local test}
+\subt{Real symmetric products}
+Starting with the identity, sandwich the current product $aI-i(xX+zZ)$ between two identical layers. Write $uX+vZ$ for the unit axis, $\beta$ for twice the phase of one layer, $y=ux+vz$. Pauli multiplication gives
+\[
+ a'=a\cos\beta-y\sin\beta,\quad
+ (x',z')=(x,z)+(u,v)\big(a\sin\beta+(\cos\beta-1)y\big).
+\]
+After all 40 pairs the signed amplitude is $x$. Program \texttt{taylor.py} computes this recursion as real Taylor series about $3/2$ with 490-bit balls through degree 37, using the positive square root at the center. The amplitude difference remainder is at most $2/(2^{38}38!)$ by Section 8.
+
+To avoid an excessive sum of absolute values, divide the band into 256 equal intervals, recenter the degree-37 polynomial on each by Horner substitution with the new variable in $[-1,1]$, then sum absolute coefficients on that interval. Doubling the resulting bound including remainder gives $E<2.46\cdot10^{-44}$. This proof of smallness uses a different product, arithmetic precision and remainder estimate. The two products also agree at both ends and the center for each profile to within $10^{-95}$.
+
+\subt{Testing an exclusion on the physical band}
+The checker \texttt{physical.py} takes two rational lists of layer lengths and heights, a point $t\in[1,2]$ and an $L^1$ radius $r\ge0$ for each. By \eqref{lip}, an enclosed probability difference strictly above $4r$ excludes equal spectra anywhere in the two balls, including profiles of unbounded layer count there. An overlap gives no conclusion. This supplies local tests such as those in Section 7, without claiming an exhaustive search of the grids.
+
+The sample has heights one and two and the first length is $1/3$ in one stack and $1/2$ in the other. At $t=3/2$ the gap exceeds $0.095$ and gives a positive exclusion at $r=0.001$. The checker gives no exclusion for identical or reversed input or at $r=0.1$. We reject eight malformed inputs. These tests check signs and conventions and are separate from the compactness argument.
+
+\page{11 \quad Relation to prior work}
+Ohlsson and Winter \cite{ow} studied numerical recovery of symmetric profiles from a single baseline. In the introduction they discuss the loss of phase information and refer to earlier inverse scattering work, including \cite{old}. We have checked the bibliographic record of \cite{old}, not its full text. We draw no conclusion from it about uniqueness modulo reversal.
+
+Akhmedov, T\'ortola and Valle \cite[Section 3, especially (3.2)--(3.4)]{akh} derive the reversal ambiguity for two-flavor probabilities. They also study the distinct situation of incoming mass eigenstates and flavor detection. Their discussion of reversal supplies an unavoidable equivalence for our problem. Our question asks if there is any other exact ambiguity under the stated variation and height constraints. It concerns the full coherent probability for the model, without linearization in the matter potential.
+
+\subt{Scope}
+The layer proof uses the two nonzero components of the vacuum axis and the disjoint branch points of a finite family of positive heights. It does not handle zero layers by the small-$t$ argument. Projecting by zero auxiliary phase is an algebraic operation with strictly positive original heights. It is distinct from introducing a stretch of zero physical density.
+
+A negative answer could use an exactly equal pair of distinct reversal classes in $\mathcal V$, or a sequence whose separation stays bounded away from zero while its spectral error tends to zero, by Section 7. Section 8 does not provide such a sequence because the distance goes to zero. A positive answer must cover profiles with continuous variation and possible infinite jump sets. No statistical statement about an experiment follows from the exact-data question.
+
+\begin{thebibliography}{9}
+\bibitem{ow} T. Ohlsson and W. Winter, \href{https://arxiv.org/abs/hep-ph/0105293v2}{Reconstruction of the Earth's matter density profile using a single neutrino baseline}, 2001.
+\bibitem{old} V. K. Ermilova, V. A. Tsarev and V. A. Chechin, \href{https://inspirehep.net/literature/270883}{Restoration of the Density Distribution of Material Based on Neutrino Oscillations}, 1988, bibliographic context.
+\bibitem{akh} E. Kh. Akhmedov, M. A. T\'ortola and J. W. F. Valle, \href{https://arxiv.org/abs/hep-ph/0502154v2}{Geotomography with solar and supernova neutrinos}, 2005.
+\end{thebibliography}
+
+{\small Xinglang Zhang and Zhiqing Cui contributed equally, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with literature screening, derivations, numerical design, verification and writing.}
+\end{document}

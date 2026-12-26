@@ -1,0 +1,26 @@
+center gap [0.0951107234518493 +/- 1.69e-17]
+equal spectra excluded throughout the two balls
+15 deletion masks, both limits and reversal checked
+8 bad inputs rejected, equality, reversal and wide balls inconclusive
+80 cells, L1 [0.00352147057764466 +/- 1.82e-18]
+probability difference at 3/2 [1.16925283317054e-44 +/- 3.05e-60]
+Chebyshev probability upper bound [1.76359027535e-44 +/- 4.87e-56]
+Taylor [1.22761178405e-44 +/- 3.22e-56] tail [1.39113632398e-56 +/- 4.87e-68] upper [2.45522356811e-44 +/- 7.83e-57]
+1 4 4
+2 16 10
+3 64 40
+4 256 136
+5 1024 544
+6 4096 2080
+7 16384 8320
+8 65536 32896
+9 262144 131584
+10 1048576 524800
+1 4 [0.055596710 +/- 3.78e-10]
+2 10 [0.0027137599 +/- 1.38e-11]
+3 40 [0.00012188185 +/- 6.40e-13]
+4 136 [2.7234692e-6 +/- 5.28e-15]
+5 544 [1.1167064e-6 +/- 1.47e-14]
+6 2080 [1.3572726e-7 +/- 3.59e-15]
+7 8320 [8.6584388e-10 +/- 2.37e-18]
+8 32896 [1.6581534e-11 +/- 2.06e-19]
